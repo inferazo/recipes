@@ -1,0 +1,27 @@
+id: gemma-4-31b
+name: Gemma 4 31B
+license: Gemma
+notes: Slowest dense model we ran but the best local coder (5 of 6 one-shot demos, all 12 long-prompt rules).
+gguf:
+  repo: unsloth/gemma-4-31B-it-GGUF
+  files: [gemma-4-31B-it-Q4_K_M.gguf]
+  mmproj: mmproj-F16.gguf
+  size_gb: 18.3
+fits:
+  gpu: "2x Tesla P40 (24 GB each)"
+  vram_gb: 48
+  ram_gb: 62
+  args: ["-c", "65536", "--parallel", "1", "--jinja"]
+  note: "Leave out -ngl: forcing -ngl 99 runs out of memory at 64K context."
+template: null
+reasoning:
+  "off": {chat_template_kwargs: {enable_thinking: false}}
+  high: {chat_template_kwargs: {enable_thinking: true}}
+verified:
+  date: 2026-12-14
+  llama_cpp: "c47b51d (2026-12-11)"
+  tok_s: 10.6
+  tools: "12/12"
+  claude_code: "5/5"
+  opencode: null
+  report: null

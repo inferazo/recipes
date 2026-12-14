@@ -1,0 +1,26 @@
+id: nemotron-3.5-super-120b-a12b
+name: NVIDIA Nemotron 3.5 Super VL 120B-A12B
+license: NVIDIA Open Model License
+notes: Claude Code 4/5; on the feature job it wrote the new tests into shop.py instead of the test file.
+gguf:
+  repo: unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF
+  files: [NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q3_K_XL-00001-of-00003.gguf, NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q3_K_XL-00002-of-00003.gguf, NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-UD-Q3_K_XL-00003-of-00003.gguf]
+fits:
+  gpu: "2x Tesla P40 (24 GB each)"
+  vram_gb: 48
+  ram_gb: 62
+  args: ["-c", "65536", "--parallel", "1", "--jinja"]
+  spills_to_ram: true
+  note: "Q3_K_XL; leave out -ngl and let llama.cpp fit layers."
+template: null
+reasoning:
+  "off": {chat_template_kwargs: {enable_thinking: false}}
+  high: {chat_template_kwargs: {enable_thinking: true}}
+verified:
+  date: 2026-12-14
+  llama_cpp: "c47b51d (2026-12-11)"
+  tok_s: null
+  tools: "12/12"
+  claude_code: "4/5"
+  opencode: null
+  report: null

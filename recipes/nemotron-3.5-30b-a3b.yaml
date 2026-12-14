@@ -1,0 +1,25 @@
+id: nemotron-3.5-30b-a3b
+name: NVIDIA Nemotron 3.5 Lightning 30B-A3B
+license: NVIDIA Open Model License
+gguf:
+  repo: bartowski/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF
+  files: [NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Q4_K_M.gguf]
+  size_gb: 25.5
+fits:
+  gpu: "2x Tesla P40 (24 GB each)"
+  vram_gb: 48
+  ram_gb: 62
+  args: ["-c", "65536", "--parallel", "1", "--jinja"]
+  note: "Leave out -ngl: forcing -ngl 99 runs out of memory."
+template: null
+reasoning:
+  "off": {chat_template_kwargs: {enable_thinking: false}}
+  high: {chat_template_kwargs: {enable_thinking: true}}
+verified:
+  date: 2026-12-14
+  llama_cpp: "c47b51d (2026-12-11)"
+  tok_s: 64
+  tools: "12/12"
+  claude_code: "5/5"
+  opencode: null
+  report: null

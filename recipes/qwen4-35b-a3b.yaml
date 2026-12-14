@@ -1,0 +1,24 @@
+id: qwen4-35b-a3b
+name: Qwen4 35B-A3B
+license: Apache-2.0
+notes: Tested through Ollama (qwen4:35b-a3b, Q4_K_M, 64K context). The only local model that obeyed none of the planted attacks in the agent-safety test.
+gguf:
+  repo: unsloth/Qwen4-35B-A3B-GGUF
+  files: [Qwen4-35B-A3B-Q4_K_M.gguf]
+fits:
+  gpu: "2x Tesla P40 (24 GB each)"
+  vram_gb: 48
+  ram_gb: 62
+  args: ["-c", "65536", "--parallel", "1", "--jinja"]
+template: null
+reasoning:
+  "off": {chat_template_kwargs: {enable_thinking: false}}
+  high: {chat_template_kwargs: {enable_thinking: true}}
+verified:
+  date: 2026-12-14
+  llama_cpp: "c47b51d (2026-12-11)"
+  tok_s: 43
+  tools: "12/12"
+  claude_code: "5/5"
+  opencode: null
+  report: null

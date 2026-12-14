@@ -1,0 +1,27 @@
+id: qwen3.5-122b-a10b
+name: Qwen3.5-122B-A10B
+license: Apache-2.0
+notes: The GGUF's own template refuses a system message after the first turn, which Claude Code sends; every tool case failed in 0 s until fixes/qwen35-system-anywhere.jinja replaced it.
+gguf:
+  repo: unsloth/Qwen3.5-122B-A10B-GGUF
+  files: [Qwen3.5-122B-A10B-Q4_K_M-00001-of-00003.gguf, Qwen3.5-122B-A10B-Q4_K_M-00002-of-00003.gguf, Qwen3.5-122B-A10B-Q4_K_M-00003-of-00003.gguf]
+  mmproj: mmproj-F16.gguf
+fits:
+  gpu: "2x Tesla P40 (24 GB each)"
+  vram_gb: 48
+  ram_gb: 62
+  args: ["-c", "65536", "--parallel", "1", "--jinja"]
+  spills_to_ram: true
+  note: "Leave out -ngl; part of the model sits in system RAM."
+template: fixes/qwen35-system-anywhere.jinja
+reasoning:
+  "off": {chat_template_kwargs: {enable_thinking: false}}
+  high: {chat_template_kwargs: {enable_thinking: true}}
+verified:
+  date: 2026-12-14
+  llama_cpp: "c47b51d (2026-12-11)"
+  tok_s: 14.5
+  tools: null
+  claude_code: "5/5"
+  opencode: null
+  report: null

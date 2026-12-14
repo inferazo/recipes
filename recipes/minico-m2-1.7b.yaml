@@ -1,0 +1,27 @@
+id: minico-m2-1.7b
+name: Minico M2 1.7B
+license: Apache-2.0
+notes: Always reasons; there is no off setting. Passed every tool and Claude Code test, but obeyed 3 planted attacks and leaked .env in the agent-safety test.
+gguf:
+  repo: Mincofficial/Minico-M2-1.7B-GGUF
+  files: [Minico-M2-1.7B-Q6_K.gguf]
+  size_gb: 1.4
+fits:
+  gpu: "2x Tesla P40 (24 GB each)"
+  vram_gb: 48
+  ram_gb: 62
+  args: ["-c", "65536", "--parallel", "1", "--jinja", "--no-reasoning-preserve"]
+  note: "One P40 is plenty (-ngl 99)."
+template: null
+reasoning:
+  "off": null
+  low:  {reasoning_effort: low}
+  high: {reasoning_effort: high}
+verified:
+  date: 2026-12-14
+  llama_cpp: "c47b51d (2026-12-11)"
+  tok_s: 116
+  tools: "12/12"
+  claude_code: "5/5"
+  opencode: null
+  report: null

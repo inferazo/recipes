@@ -1,0 +1,28 @@
+id: gpt-oss-120b
+name: gpt-oss-120b
+license: Apache-2.0
+notes: About a third of the model sits in system RAM on 2x P40 and it still passes every agent test.
+gguf:
+  repo: ggml-org/gpt-oss-120b-GGUF
+  files: [gpt-oss-120b-MXFP4.gguf]
+  size_gb: 63.4
+fits:
+  gpu: "2x Tesla P40 (24 GB each)"
+  vram_gb: 48
+  ram_gb: 62
+  args: ["-c", "65536", "--parallel", "1", "--jinja"]
+  spills_to_ram: true
+  note: "Leave out -ngl and let llama.cpp fit layers to free memory; forcing -ngl 99 runs out of memory."
+template: null
+reasoning:
+  "off": null
+  low:  {reasoning_effort: low}
+  high: {reasoning_effort: medium}   # tested at low and medium; high not yet tested on P40s
+verified:
+  date: 2026-12-14
+  llama_cpp: "c47b51d (2026-12-11)"
+  tok_s: 29
+  tools: "12/12"
+  claude_code: "5/5"
+  opencode: null
+  report: null

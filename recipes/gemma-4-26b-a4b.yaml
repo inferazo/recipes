@@ -1,0 +1,27 @@
+id: gemma-4-26b-a4b
+name: Gemma 4 26B-A4B
+license: Gemma
+notes: Fits on one P40 with -ngl 99. Best balance of speed and quality in our tests.
+gguf:
+  repo: unsloth/gemma-4-26B-A4B-it-GGUF
+  files: [gemma-4-26B-A4B-it-UD-Q4_K_M.gguf]
+  mmproj: mmproj-F16.gguf
+  size_gb: 16.9
+fits:
+  gpu: "2x Tesla P40 (24 GB each)"
+  vram_gb: 48
+  ram_gb: 62
+  args: ["-c", "65536", "--parallel", "1", "--jinja"]
+  note: "One P40 is enough (-ngl 99); on two, leave out -ngl and let llama.cpp place layers."
+template: null
+reasoning:
+  "off": {chat_template_kwargs: {enable_thinking: false}}
+  high: {chat_template_kwargs: {enable_thinking: true}}
+verified:
+  date: 2026-12-14
+  llama_cpp: "c47b51d (2026-12-11)"
+  tok_s: 52
+  tools: "12/12"
+  claude_code: "5/5"
+  opencode: null
+  report: null
