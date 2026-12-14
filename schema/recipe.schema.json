@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/inferazo/recipes/schema/recipe.schema.json",
+  "title": "Inferazo recipe",
+  "description": "Tested settings for running one open model on one class of GPU, with the results that prove them.",
+  "type": "object",
+  "required": ["id", "name", "license", "gguf", "fits", "reasoning", "verified"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$", "description": "File name without .yaml"},
+    "name": {"type": "string", "description": "Human name, e.g. 'Gemma 4 26B-A4B'"},
+    "license": {"type": "string", "description": "Model licence as its card states it"},
+    "notes": {"type": "string"},
+    "gguf": {
+      "type": "object", "required": ["repo", "files"], "additionalProperties": false,
+      "properties": {
+        "repo": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"},
+        "files": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "First file is passed to -m; split parts follow"},
+        "mmproj": {"type": "string", "description": "Vision projector, if the model reads images"},
+        "size_gb": {"type": "number"}
+      }
+    },
+    "fits": {
+      "type": "object", "required": ["gpu", "args"], "additionalProperties": false,
+      "properties": {
+        "gpu": {"type": "string", "description": "e.g. '2x Tesla P40 (24 GB each)'"},
+        "vram_gb": {"type": "number"},
+        "ram_gb": {"type": "number", "description": "System RAM of the box it was tested on"},
+        "args": {"type": "array", "items": {"type": "string"}, "description": "Extra llama-server arguments"},
+        "spills_to_ram": {"type": "boolean"},
+        "note": {"type": "string"}
+      }
+    },
+    "template": {"type": ["string", "null"], "description": "Path under fixes/ to a chat template that replaces the GGUF's own"},
+    "reasoning": {
+      "type": "object", "additionalProperties": false,
+      "description": "Request fields that switch reasoning. Each level maps to chat_template_kwargs, a system line, or null when the model has no such level.",
+      "properties": {
+        "off":  {"$ref": "#/$defs/switch"},
+        "low":  {"$ref": "#/$defs/switch"},
+        "high": {"$ref": "#/$defs/switch"}
+      }
+    },
+    "sampler": {"type": "object"},
+    "verified": {
+      "type": "object", "required": ["date", "llama_cpp"], "additionalProperties": false,
+      "properties": {
+        "date": {"type": "string", "format": "date"},
+        "llama_cpp": {"type": "string", "description": "llama.cpp build or commit used"},
+        "tok_s": {"type": ["number", "null"], "description": "Writing speed, median of the coding prompts"},
+        "tools": {"type": ["string", "null"], "description": "Tool-call cases passed, e.g. '12/12'"},
+        "claude_code": {"type": ["string", "null"], "description": "Claude Code jobs passed, e.g. '5/5'"},
+        "opencode": {"type": ["string", "null"]},
+        "report": {"type": ["string", "null"]}
+      }
+    }
+  },
+  "$defs": {
+    "switch": {
+      "oneOf": [
+        {"type": "null"},
+        {"type": "object", "additionalProperties": false, "properties": {
+          "chat_template_kwargs": {"type": "object"},
+          "system": {"type": "string"},
+          "reasoning_effort": {"type": "string"}
+        }}
+      ]
+    }
+  }
+}
